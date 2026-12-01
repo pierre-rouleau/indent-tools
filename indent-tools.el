@@ -21,9 +21,11 @@
 ;; The content of indent-tools-indentation-of.el is incorporated here to
 ;; simplify that.
 ;; This file depends on other packages that are not identified above:
-;;  helm and undo-tree.  The functions are declared and PEL deals with the
-;;  dependencies.
+;;  helm.  The functions are declared and PEL deals with the dependencies.
 
+;; PRouleau History:
+;; - 2026-12-01 Removed support for undo-tree : undo-tree is not reliable;
+;;              it can corrupt a buffer.
 
 ;; ---------------------------------------------------------------------------
 ;;; Code:
@@ -414,7 +416,6 @@ Simple stuff, since the comments hide us the indentation levels."
 ;; Prevent byte-compiler warnings by declaring functions from other packages.
 ;; [:todo 2026-11-03, by Pierre Rouleau: The code should be improved to
 ;;                    prevent providing hydra heads for functions not available.]
-(declare-function undo-tree-undo "undo-tree" (&optional arg))
 (declare-function helm-imenu "helm-imenu" ())
 
 (defhydra indent-tools-hydra (:color red :hint nil)
@@ -427,7 +428,7 @@ Simple stuff, since the comments hide us the indentation levels."
  _E_ end of fn    | _p_ previous sibling| _c_ comment
  _P_ paragraph    | _u_ up parent       | _U_ uncomment (paragraph)
  _SPC_ space      | _d_ down child      | _f_ fold
- ___ undo         | _e_ end of tree     | _q_ quit
+                | _e_ end of tree     | _q_ quit
 "
 
   (">" indent-tools-indent)
@@ -450,7 +451,6 @@ Simple stuff, since the comments hide us the indentation levels."
   ("j" forward-line)
   ("k" previous-line)
   ("SPC" indent-tools-indent-space)
-  ("_" undo-tree-undo)
   ("L" recenter-top-bottom)
   ("f" yafolding-toggle-element)
   ("q" nil))
